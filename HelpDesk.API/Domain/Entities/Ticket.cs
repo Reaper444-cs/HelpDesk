@@ -7,16 +7,16 @@ namespace HelpDesk.API.Domain.Entities
         public Guid Id { get; private set; }
         public TicketPriority Priority { get; private set; }
         public string Description { get; private set; } = null!;
-        public Guid CreatorId { get; private set; }
-        public Guid? AgentId { get; private set; }
+        public Guid CreatorId { get; private set; } 
+        public Guid? AgentId { get; private set; } 
 
         //EF Core
         private Ticket() { }
 
         public Ticket(TicketPriority priority, string description, Guid creatorId)
         {
-            Priority = Priority;
-            Description = Description ?? throw new NullReferenceException("Description can`t be null");
+            Priority = priority;
+            Description = (description ?? throw new NullReferenceException("Description can`t be null")).Length > 100 ? throw new ArgumentException("Can`t be longer than 100 symbols") : description ;
             CreatorId = creatorId == Guid.Empty ? throw new NullReferenceException("Creator id can`t be null") : creatorId;
         }
         public void AssignAgent(Guid agentId)
