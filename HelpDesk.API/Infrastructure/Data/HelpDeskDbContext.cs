@@ -2,7 +2,7 @@
 using HelpDesk.API.Domain.Value_Objects;
 using Microsoft.EntityFrameworkCore;
 
-namespace HelpDesk.API.Infrastructure.Repository
+namespace HelpDesk.API.Infrastructure.Data
 {
     public class HelpDeskDbContext : DbContext
     {

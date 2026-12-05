@@ -1,5 +1,5 @@
 using DotNetEnv;
-using HelpDesk.API.Infrastructure.Repository;
+using HelpDesk.API.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
 Env.TraversePath().Load();
