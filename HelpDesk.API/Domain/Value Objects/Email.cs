@@ -14,7 +14,7 @@ namespace HelpDesk.API.Domain.Value_Objects
         RegexOptions.Compiled | RegexOptions.IgnoreCase,
         TimeSpan.FromMilliseconds(250));
 
-        public string Value { get; }
+        public string Value { get; private set; }
 
         private Email(string value) => Value = value;
 

@@ -13,6 +13,7 @@ namespace HelpDesk.API.Domain.Entities
         public string PasswordHash {  get; private set; } = null!;
         public UserRole Role { get; private set; }
 
+        private User() { }
         public User(Guid id, string firstName, string lastName, string email, string passwordHash, UserRole role)
         {
             Id = id;
